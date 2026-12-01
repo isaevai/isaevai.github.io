@@ -1,10 +1,9 @@
+@import url("./site-shell.css");
 :root{
-  color-scheme:only light;--cream:#f4efe7;--paper:#fff;--green:#2f4a3a;--accent:#8a4834;
-  --terracotta:#c8775a;--sage:#dee7da;--sage-dark:#a9bfa3;--check-green:#6e9168;--text:#2b2b2b;--muted:#6e6862;--line:#ece5da;
-  --serif:Lora,Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --terracotta:#c8775a;--sage:#dee7da;--sage-dark:#a9bfa3;--text:#2b2b2b;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;font-family:var(--sans);background:var(--cream);color:var(--text);line-height:1.6;font-size:17px}
+html{-webkit-text-size-adjust:100%;font-family:var(--sans);color:var(--text);line-height:1.6}
 body{margin:0;background:var(--cream)}
 [hidden]{display:none!important}
 img{max-width:100%;height:auto;display:block}
@@ -13,15 +12,6 @@ a:hover{color:var(--accent)}
 button,select{font:inherit;color:inherit}
 button,select,input[type=checkbox]{cursor:pointer}
 button:disabled{cursor:default;opacity:.53}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.shell{width:min(680px,calc(100% - 40px));margin-inline:auto}
-.head-inner{padding:18px 0 7px;display:flex;flex-wrap:wrap;gap:3px 20px;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line)}
-.wordmark{text-decoration:none;color:var(--green);font-family:var(--serif);font-size:1.25rem;white-space:nowrap}
-nav{display:flex;flex-wrap:wrap;gap:2px 18px}
-nav a{padding:9px 0;text-decoration:none;font-size:.91rem;color:var(--muted);white-space:nowrap}
-nav [aria-current=page]{color:var(--green);font-weight:700;border-bottom:2px solid var(--check-green)}
-.skip{position:absolute;z-index:5;margin:6px;padding:9px 16px;background:var(--paper)}
-.skip:not(:focus){clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
 .crumbs{margin:22px 0 14px;color:var(--muted);font-size:.88rem}
 main{margin-bottom:64px}
 .hero{margin:0 0 32px}
@@ -133,11 +123,6 @@ p a{font-weight:580}
 .js .requires-js{display:revert}
 .js .button-line.requires-js,.js .filters.requires-js,.js .checked-bar.requires-js,.js .recipe-controls.requires-js{display:flex}
 @media(max-width:639px){
-  .head-inner{display:block}
-  nav{margin-top:5px}
-  .wordmark{font-size:1.18rem}
-  nav{gap:0 14px}
-  nav a{min-height:41px;font-size:.84rem}
   .crumbs{margin-top:15px}
   .hero{margin-bottom:25px}
   .check-grid,.cards{grid-template-columns:1fr}
@@ -153,13 +138,12 @@ p a{font-weight:580}
   .offer{margin-top:24px}
   main{margin-bottom:36px}
 }
-@media(max-width:420px){html{font-size:16px}}
 @media print{
   :root{--text:#000;--green:#000;--muted:#333}
   @page{margin:14mm}
   body,html{background:#fff;font-size:10.5pt}
   .shell{width:100%}
-  .site-head,.site-foot,.crumbs,.offer,.photo,.no-print,.skip,.requires-js,.card-guide{display:none!important}
+  .site-foot,.crumbs,.offer,.photo,.no-print,.requires-js,.card-guide{display:none!important}
   main,.hero,.page-head{margin:0 0 10pt}
   .hero,.panel,.menu-block,.check-group,.nutrition div{background:#fff;border:0;border-radius:0}
   .hero{display:block}
