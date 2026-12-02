@@ -30,7 +30,9 @@
   });
   document.querySelectorAll("[data-checklist]").forEach(list => {
     const inputs = [...list.querySelectorAll("input[type=checkbox]")];
-    const key = "irina:holiday-8:shopping:v1";
+    const material = document.body.dataset.material;
+    const original = material === "holiday-list";
+    const key = original ? "irina:holiday-8:shopping:v1" : "irina:checklist:" + material + ":v1";
     const previous = storage.get(key);
     const saved = new Set(Array.isArray(previous) ? previous : []);
     const progress = list.querySelector("[data-progress]");
@@ -38,17 +40,17 @@
     const update = () => {
       const selected = inputs.filter(input => input.checked);
       storage.set(key, selected.map(input => input.value));
-      progress.textContent = selected.length + " of " + inputs.length + " checked";
-      reset.disabled = !selected.length;
+      if (progress) progress.textContent = selected.length + " of " + inputs.length + " checked";
+      if (reset) reset.disabled = !selected.length;
     };
     inputs.forEach(input => {
       input.checked = saved.has(input.value);
-      input.addEventListener("change", () => { update(); notify("holiday_checklist_use"); });
+      input.addEventListener("change", () => { update(); if (original) notify("holiday_checklist_use"); else if (input.hasAttribute("data-ingredient-check")) notify("recipe_checklist_use"); });
     });
-    reset.addEventListener("click", () => {
+    reset?.addEventListener("click", () => {
       inputs.forEach(input => { input.checked = false; });
       update();
-      notify("holiday_checklist_reset", false);
+      if (original) notify("holiday_checklist_reset", false);
     });
     update();
   });

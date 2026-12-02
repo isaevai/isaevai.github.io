@@ -20,9 +20,9 @@
     const validValues = {
       utm_source: /^(Pinterest|audit_qa)$/i,
       utm_medium: /^(organic|internal_test)$/,
-      utm_campaign: /^(christmas|glp1-meals|qa_20261130_goals|qa_stage1)$/,
+      utm_campaign: /^(christmas|glp1-meals|high-protein|adhd-home-food|glp1-journal|qa_20261130_goals|qa_stage1)$/,
       utm_content: /^(\d{16,20}|xmas-[a-z0-9-]{1,48}|[a-z0-9-]+_\d{1,3})$/,
-      utm_term: /^(christmas-dinner-menu|christmas-dinner-shopping-list|greek-yogurt-tuna-salad)$/,
+      utm_term: /^([a-z0-9]+(?:-[a-z0-9]+){0,12})$/,
     };
     for (const [key, regex] of Object.entries(validValues)) {
       const value = tags.get(key);

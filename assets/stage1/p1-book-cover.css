@@ -1,0 +1,12 @@
+.book-mockup {
+  margin: 0 0 32px;
+  overflow: hidden;
+  border: 1px solid #b7a188;
+  border-radius: 16px;
+}
+
+.book-mockup__table {
+  display: block;
+  width: 100%;
+  height: auto;
+}
