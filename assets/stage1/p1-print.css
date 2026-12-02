@@ -1,0 +1,3 @@
+@media print { .book-sample img { max-height: 9in; object-fit: contain; } body[data-material="daily-page"] .page-head { display:none; } body[data-material="daily-page"] main { width:100%; } }
+.hero.protein-guide .photo { max-width: 350px; margin-inline: auto; }
+.hero.protein-guide .photo img { aspect-ratio: auto; }
