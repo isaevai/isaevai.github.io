@@ -1,0 +1,15 @@
+
+.free-hero{display:grid;grid-template-columns:1fr .67fr;gap:25px;align-items:center;margin:26px 0 31px}
+.free-hero h1{margin-bottom:12px}.free-hero p{line-height:1.56}.free-hero figure{margin:0}.free-hero .kicker{margin-bottom:8px}
+.free-main>section{margin:30px 0}.free-main .table-wrap {overflow-x:auto}
+.free-table {width:100%;border-collapse:collapse;background:white;text-align:left;line-height:1.45;font-size:.91rem}
+.free-table th,.free-table td{padding:10px 9px;border:1px solid #d1dbd1;vertical-align:top}
+.free-table thead th{background:#e6eedf;color:#294433}.free-table tbody th{min-width:53px}
+.free-recipe{border-top:1px solid var(--line);padding:24px 0 4px}.free-recipe h3{font-size:1.36rem;margin:0 0 8px}
+.free-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}
+.free-recipe figure{margin:8px 0 14px;max-width:430px}.free-note{background:#f2f5ef;padding:12px 14px;margin:13px 0;border-radius:8px}.free-recipe .legal{margin:5px 0 12px}
+.free-main li{margin:4px 0}.free-main ol,.free-main ul{padding-left:23px}.free-check{display:flex;align-items:start;gap:8px;padding:5px 0}.free-check input{accent-color:#446d50;width:16px;height:16px;margin:3px 0 0;flex:none}
+.free-preview{display:flex;justify-content:center;background:#e6eedf;color:#25463b;text-align:center;padding:8px 12px;font-size:14px}
+.free-main .button-line{display:flex;gap:8px;flex-wrap:wrap}.free-main .button-line .button{margin:0}
+@media (max-width:560px){.free-hero{grid-template-columns:1fr}.free-hero figure{width:min(100%,300px)}.free-split{grid-template-columns:1fr}.free-table td,.free-table th{padding:7px 5px;font-size:.80rem}.free-table tbody th{min-width:0}}
+@media print{.site-head,.crumbs,.free-preview,.button-line,.site-foot{display:none!important}.free-main{max-width:none}.free-main .offer{background:white;color:black}.free-main h1,.free-main h2,.free-main h3{break-after:avoid-page}.free-recipe{break-inside:avoid-page}.free-hero figure{max-width:180px}.free-hero{grid-template-columns:1fr .45fr}.free-table{break-inside:avoid-page}}
