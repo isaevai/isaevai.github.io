@@ -1,0 +1,47 @@
+/* GH-WEB-03.1: local format selection on the six approved pages. */
+.guide-format-choice { margin-top: 24px; }
+.guide-format-choice.offer { padding: clamp(16px, 3vw, 24px); }
+.guide-format-choice .guide-format-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 12px;
+}
+.guide-format-choice .guide-format-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line, var(--band, #bfccbb));
+  border-radius: 12px;
+  background: var(--paper, var(--white, #fff));
+  overflow-wrap: anywhere;
+}
+.guide-format-choice .guide-format-card h3,
+.guide-format-choice .guide-format-card h4 {
+  font: 600 1.25rem/1.25 Lora, Georgia, serif;
+  color: var(--green);
+  margin: 0 0 10px;
+}
+.guide-format-choice .guide-format-card p { margin: 0 0 12px; }
+.guide-format-choice .guide-format-card .format-detail {
+  color: var(--muted, var(--grey, #6e6862));
+  font-size: .88rem;
+}
+.guide-format-choice .guide-format-card .button,
+.guide-format-choice .guide-format-card .btn {
+  display: flex; align-items: center; justify-content: center;
+  box-sizing: border-box;
+  margin-top: auto; width: 100%; min-height: 46px;
+  padding: 12px; text-align: center; line-height: 1.25;
+}
+.guide-format-choice .guide-format-card a:focus-visible {
+  outline: 3px solid var(--green); outline-offset: 3px;
+}
+.guide-format-choice .guide-format-legal {
+  display: block; color: var(--muted, var(--grey, #6e6862)); font-size: .85rem;
+}
+@media (max-width: 767px) {
+  .guide-format-choice .guide-format-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media print { .guide-format-choice { display: none !important; } }
