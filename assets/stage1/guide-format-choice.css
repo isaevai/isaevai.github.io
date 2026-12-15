@@ -32,7 +32,7 @@
 .guide-format-choice .guide-format-card .btn {
   display: flex; align-items: center; justify-content: center;
   box-sizing: border-box;
-  margin-top: auto; width: 100%; min-height: 46px;
+  margin-top: auto; width: 100%; min-height: 72px;
   padding: 12px; text-align: center; line-height: 1.25;
 }
 .guide-format-choice .guide-format-card a:focus-visible {
@@ -43,5 +43,7 @@
 }
 @media (max-width: 767px) {
   .guide-format-choice .guide-format-grid { grid-template-columns: minmax(0, 1fr); }
+  .guide-format-choice .guide-format-card .button,
+  .guide-format-choice .guide-format-card .btn { min-height: 46px; }
 }
 @media print { .guide-format-choice { display: none !important; } }
