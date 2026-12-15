@@ -4,7 +4,7 @@
   const active = script.dataset.enabled === "true" && location.origin === "https://isaevai.github.io";
   const allowed = new Set(["holiday_plan_view", "holiday_checklist_use", "holiday_checklist_reset",
     "material_print", "recipe_servings_use", "recipe_units_use", "recipe_checklist_use", "recipe_filter_use",
-    "holiday_guide_click", "glp_meal_guide_click", "full_guide_click", "new_year_reset_click"]);
+    "holiday_guide_click", "glp_meal_guide_click", "full_guide_click", "new_year_reset_click", "new_year_reset_kindle_click", "new_year_reset_paperback_click"]);
   const page = document.body.dataset.material || "home";
   const tags = new URLSearchParams(location.search);
   const taggedQA = tags.get("utm_source")?.toLowerCase() === "audit_qa" || tags.get("utm_medium") === "internal_test";
@@ -15,6 +15,10 @@
     isQA = taggedQA || sessionStorage.getItem("pinterest_qa") === "1";
   } catch { /* A tagged visit still works when browser storage is unavailable. */ }
   const resetProduct = "https://app.lava.top/products/e545dd58-8b45-478f-9d7f-f8c4b6323884";
+  const resetAmazonProducts = new Map([
+    ["new_year_reset_kindle_click", "https://www.amazon.com/dp/B0HW4C29C6"],
+    ["new_year_reset_paperback_click", "https://www.amazon.com/dp/B0HW3PHXVB"]
+  ]);
   const sent = new Set();
   if (active) {
     window.ym = window.ym || function (...args) { (window.ym.a = window.ym.a || []).push(args); };
@@ -99,6 +103,7 @@
     if (!link) return;
     const event = link.dataset.guideEvent;
     if (event === "new_year_reset_click" && (!link.matches("a[href]") || link.href !== resetProduct)) return;
+    if (resetAmazonProducts.has(event) && (page !== "new-year-reset" || !link.matches("a[href]") || link.href !== resetAmazonProducts.get(event))) return;
     window.pinterestStageEvent(event);
   });
 })();
