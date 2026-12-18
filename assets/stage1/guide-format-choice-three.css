@@ -1,0 +1,17 @@
+/* GH-WEB-04: scoped three-format selection, no global overrides. */
+.guide-format-choice.guide-format-choice--three .guide-format-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.guide-format-choice.guide-format-choice--three .guide-format-card .button,
+.guide-format-choice.guide-format-choice--three .guide-format-card .btn {
+  min-height: 46px;
+}
+@media (min-width: 900px) {
+  .guide-format-choice.guide-format-choice--three .guide-format-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .guide-format-choice.guide-format-choice--three .guide-format-card .button,
+  .guide-format-choice.guide-format-choice--three .guide-format-card .btn {
+    min-height: 72px;
+  }
+}
